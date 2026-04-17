@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('settings-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Settings Container */
+        .settings-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 10px;
+            width: 400px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Title */
+        h2 {
+            font-size: 2em;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        /* Form Inputs */
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+            background-color: #333;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        input[type="email"]:focus {
+            background-color: #4CAF50;
+            outline: none;
+        }
+
+        /* Save Button */
+        .settings-buttons button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s ease, transform 0.2s ease;
+            animation: buttonAppear 2s ease-in-out;
+        }
+
+        @keyframes buttonAppear {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .settings-buttons button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .settings-buttons button:active {
+            transform: scale(1);
+        }
+
+        /* Navigation Link */
+        .back-link {
+            text-decoration: none;
+            color: #4CAF50;
+            margin-top: 20px;
+            display: block;
+            font-size: 1.2em;
+        }
+
+        .back-link:hover {
+            color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="settings-container">
+        <h2>Account Settings</h2>
+        <form id="settingsForm">
+            <!-- Email Field -->
+            <input type="email" id="email" placeholder="Update Email" value="user@example.com" required><br>
+
+            <!-- Password Field -->
+            <input type="password" id="password" placeholder="Update Password" required><br>
+
+            <!-- Confirm Password Field -->
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required><br>
+
+            <!-- Save Button -->
+            <div class="settings-buttons">
+                <button type="submit">Save Changes</button>
+            </div>
+        </form>
+
+        <!-- Back Link to Profile -->
+        <a href="profile.html?username=JohnDoe" class="back-link">Back to Profile</a>
+    </div>
+
+    <script>
+        // Handle the form submission
+        document.getElementById('settingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Simple validation for password match
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+            } else {
+                // Here you would typically send the data to the server
+                alert("Settings updated successfully!");
+                // Optionally, redirect back to the profile page after saving
+                window.location.href = `profile.html?username=JohnDoe`;
+            }
+        });
+    </script>
+
+</body>
+</html>

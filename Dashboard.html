@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('dash.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Dashboard Container */
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            width: 350px;
+            text-align: center;
+            color: white;
+            opacity: 0;
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Welcome Message */
+        .welcome-message {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: bold;
+            animation: fadeInText 2s ease-out forwards;
+        }
+
+        @keyframes fadeInText {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .username {
+            color: #4CAF50;
+        }
+
+        /* Button Styles */
+        .dashboard-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeInButtons 1.5s ease-out forwards;
+        }
+
+        @keyframes fadeInButtons {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-buttons button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            animation: buttonAppear 2s ease-in-out;
+        }
+
+        @keyframes buttonAppear {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .dashboard-buttons button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .dashboard-buttons button:active {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-message">
+            Welcome, <span class="username" id="usernameDisplay">User</span>!
+        </div>
+        <div class="dashboard-buttons">
+            <button onclick="viewProfile()">View Profile</button>
+            <button onclick="viewSettings()">Settings</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to get query parameter by name
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Display the username from query parameter
+        const username = getQueryParam('username') || 'User';
+        document.getElementById('usernameDisplay').textContent = username;
+
+        // Dashboard Button Actions
+        function viewProfile() {
+            alert('Navigating to Profile page...');
+            // Redirect or load the profile page with a fade-out animation
+            window.location.href = `view profile.html?username=${username}`;
+        }
+
+        function viewSettings() {
+            alert('Navigating to Settings page...');
+            // Redirect or load the settings page with a fade-out animation
+            window.location.href = `setting.html?username=${username}`;
+        }
+
+        function logout() {
+            alert('Logging out...');
+            // Perform logout operations and redirect to login page with fade-out animation
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

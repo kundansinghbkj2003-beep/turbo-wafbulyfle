@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('profile-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Profile Container */
+        .profile-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 10px;
+            width: 400px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Title */
+        h2 {
+            font-size: 2em;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        /* Profile Info */
+        .profile-info {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Buttons */
+        .profile-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeInButtons 1.5s ease-out forwards;
+        }
+
+        @keyframes fadeInButtons {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-buttons button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            animation: buttonAppear 2s ease-in-out;
+        }
+
+        @keyframes buttonAppear {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .profile-buttons button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .profile-buttons button:active {
+            transform: scale(1);
+        }
+
+        /* Navigation Link */
+        .back-link {
+            text-decoration: none;
+            color: #4CAF50;
+            margin-top: 20px;
+            display: block;
+            font-size: 1.2em;
+        }
+
+        .back-link:hover {
+            color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <h2>Welcome, <span id="usernameDisplay">John Doe</span>!</h2>
+        <div class="profile-info">
+            <p>Email: john.doe@example.com</p>
+            <p>Joined: January 2025</p>
+        </div>
+        <div class="profile-buttons">
+            <a href="settings.html?username=JohnDoe">
+                <button>Settings</button>
+            </a>
+            <a href="logout.html">
+                <button>Logout</button>
+            </a>
+        </div>
+
+        <a href="dashboard.html" class="back-link">Back to Dashboard</a>
+    </div>
+
+    <script>
+        // Display the username from the URL query parameter (if available)
+        const urlParams = new URLSearchParams(window.location.search);
+        const username = urlParams.get('username') || 'John Doe';
+        document.getElementById('usernameDisplay').textContent = username;
+    </script>
+
+</body>
+</html>

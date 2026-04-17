@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('profile-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Profile Container */
+        .profile-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+            color: white;
+            opacity: 0;
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Profile Picture */
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.1);
+        }
+
+        /* Username */
+        .username {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #4CAF50;
+            animation: fadeInText 1s ease-out forwards;
+        }
+
+        @keyframes fadeInText {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Profile Info */
+        .profile-info {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Buttons */
+        .profile-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeInButtons 1.5s ease-out forwards;
+        }
+
+        @keyframes fadeInButtons {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-buttons button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            animation: buttonAppear 2s ease-in-out;
+        }
+
+        @keyframes buttonAppear {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .profile-buttons button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .profile-buttons button:active {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <img src="user.jpg" alt="Profile Picture" class="profile-image">
+        <div class="username" id="usernameDisplay">John Doe</div>
+        <div class="profile-info">
+            <p>Email: john.doe@example.com</p>
+            <p>Joined: January 2025</p>
+        </div>
+        <div class="profile-buttons">
+            <button onclick="editProfile()">Edit Profile</button>
+            <button onclick="changePassword()">Change Password</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to get query parameter by name
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Display the username from query parameter
+        const username = getQueryParam('username') || 'User';
+        document.getElementById('usernameDisplay').textContent = username;
+
+        // Profile Button Actions
+        function editProfile() {
+            alert('Navigating to Edit Profile page...');
+            // Redirect to Edit Profile page
+            window.location.href = `edit-profile.html?username=${username}`;
+        }
+
+        function changePassword() {
+            alert('Navigating to Change Password page...');
+            // Redirect to Change Password page
+            window.location.href = `change-password.html?username=${username}`;
+        }
+
+        function logout() {
+            alert('Logging out...');
+            // Redirect to the login page
+            window.location.href = 'index.html';
+        }
+    </script>
+    
+</body>
+</html>
